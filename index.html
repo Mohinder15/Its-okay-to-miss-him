@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8eaf2">
+<title>For Ayushi, Always 🌷</title>
+<style>
+  :root {
+    --ink: #594557;
+    --muted: #876f83;
+    --pink: #d98eae;
+    --deep-pink: #ad6689;
+    --lavender: #b9a9d8;
+    --cream: #fffafc;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    background: linear-gradient(145deg, #fbeaf2 0%, #f0eafb 48%, #fff5f1 100%);
+    overflow-x: hidden;
+  }
+  body::before, body::after {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    width: 44vw; height: 44vw;
+    border-radius: 50%;
+    filter: blur(65px);
+    opacity: .42;
+    pointer-events: none;
+  }
+  body::before { background: #f4c7dc; top: -18vw; left: -14vw; }
+  body::after { background: #cfc2ed; right: -18vw; bottom: -20vw; }
+  .petals { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .petal {
+    position: absolute; top: -35px; width: 11px; height: 17px;
+    background: linear-gradient(145deg, #fff7fb, #e8a9c4);
+    border-radius: 80% 10% 80% 10%; opacity: .58;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    to { transform: translate3d(70px, 110vh, 0) rotate(420deg); }
+  }
+  .site-shell {
+    min-height: 100svh; display: flex; align-items: center; justify-content: center;
+    padding: 28px 18px; position: relative; z-index: 1;
+  }
+  .story {
+    width: min(780px, 100%); min-height: min(720px, calc(100svh - 56px));
+    display: flex; flex-direction: column; justify-content: space-between;
+    position: relative; padding: clamp(25px, 5vw, 54px);
+    border: 1px solid rgba(255,255,255,.72);
+    border-radius: 30px;
+    background: rgba(255, 250, 253, .66);
+    box-shadow: 0 24px 80px rgba(117, 79, 111, .12);
+    backdrop-filter: blur(15px);
+    overflow: hidden;
+  }
+  .story::before {
+    content: ""; position: absolute; width: 260px; height: 260px;
+    border: 1px solid rgba(202, 151, 185, .18); border-radius: 50%;
+    right: -125px; top: -135px; box-shadow: 0 0 0 24px rgba(202,151,185,.04), 0 0 0 48px rgba(202,151,185,.03);
+    pointer-events: none;
+  }
+  .topline { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .brand { font: 600 11px/1.4 Arial, sans-serif; letter-spacing: .19em; text-transform: uppercase; color: #a16f91; }
+  .counter { font: 12px Arial, sans-serif; color: #a78ca4; letter-spacing: .12em; }
+  .page {
+    display: none; flex: 1; flex-direction: column; justify-content: center;
+    padding: 42px 0 34px; position: relative;
+  }
+  .page.active { display:flex; }
+  .page.enter { animation: enterPage .78s cubic-bezier(.22,.72,.18,1) both; }
+  .page.leave { animation: leavePage .48s cubic-bezier(.6,0,.8,.3) both; }
+  @keyframes enterPage {
+    0% { opacity:0; transform:translateX(95px) scale(.985); filter:blur(12px); }
+    65% { opacity:1; filter:blur(1.5px); }
+    100% { opacity:1; transform:translateX(0) scale(1); filter:blur(0); }
+  }
+  @keyframes leavePage {
+    0% { opacity:1; transform:translateX(0); filter:blur(0); }
+    100% { opacity:0; transform:translateX(-75px) scale(.99); filter:blur(10px); }
+  }
+  .eyebrow { color:var(--deep-pink); text-transform:uppercase; letter-spacing:.22em; font:600 10px Arial,sans-serif; margin:0 0 18px; }
+  h1,h2 { font-weight:400; line-height:1.12; margin:0; letter-spacing:-.035em; }
+  h1 { font-size:clamp(43px, 8vw, 76px); max-width:650px; }
+  h2 { font-size:clamp(34px, 6vw, 54px); }
+  .script { color:#bd789c; font-style:italic; }
+  .lead { font-size:clamp(17px, 2.3vw, 20px); line-height:1.8; color:#806b7d; max-width:570px; margin:25px 0 0; }
+  .body-copy { font-size:clamp(16px, 2vw, 18px); line-height:1.95; color:#715d70; max-width:620px; margin:22px 0 0; }
+  .body-copy p { margin:0 0 15px; }
+  .ornament { display:flex; align-items:center; gap:12px; color:#c68ba9; margin:27px 0 0; font-size:17px; }
+  .ornament::before,.ornament::after { content:""; width:42px; height:1px; background:#dfb8ca; }
+  .quote {
+    margin-top:30px; padding:23px 25px; border-left:2px solid #d9a2bd;
+    background:rgba(255,255,255,.43); border-radius:0 15px 15px 0;
+    color:#936d86; font-size:clamp(17px,2.4vw,21px); line-height:1.65; font-style:italic;
+  }
+  .footer { display:flex; align-items:center; justify-content:space-between; gap:14px; }
+  .dots { display:flex; gap:7px; align-items:center; }
+  .dot { width:6px; height:6px; border-radius:50%; background:#ddc5d5; transition:.3s; }
+  .dot.active { width:22px; border-radius:8px; background:#c782a5; }
+  .controls { display:flex; gap:10px; }
+  button, .family-link {
+    border:0; cursor:pointer; font:600 12px Arial,sans-serif; letter-spacing:.04em;
+    border-radius:999px; padding:14px 20px; transition:transform .2s, box-shadow .2s, background .2s;
+  }
+  button:hover, .family-link:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(164,104,139,.17); }
+  button:focus-visible, a:focus-visible { outline:3px solid #a96b91; outline-offset:4px; }
+  .back { background:rgba(255,255,255,.75); color:#98778f; }
+  .next { background:#bd7f9f; color:white; }
+  .family-link {
+    display:inline-flex; align-items:center; gap:9px; margin-top:27px;
+    text-decoration:none; color:#fff; background:#b8799a; padding:16px 23px;
+  }
+  .small-note { font:11px/1.6 Arial,sans-serif; color:#a28b9d; margin-top:15px; }
+  .signature { color:#b7789a; font-style:italic; font-size:22px; margin-top:24px; }
+  .flower-mark { font-size:31px; margin-bottom:18px; display:block; filter:drop-shadow(0 5px 8px rgba(190,132,163,.16)); }
+  @media (max-width:560px) {
+    .site-shell { padding:12px; }
+    .story { min-height:calc(100svh - 24px); border-radius:23px; padding:25px 22px; }
+    .page { padding:36px 0 25px; }
+    .footer { align-items:flex-end; }
+    button { padding:13px 16px; }
+    .lead { line-height:1.7; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; }
+  }
+</style>
+</head>
+<body>
+<div class="petals" aria-hidden="true" id="petals"></div>
+<main class="site-shell">
+  <section class="story" aria-label="A personal note for Ayushi">
+    <header class="topline">
+      <span class="brand">A little place for Ayushi</span>
+      <span class="counter" id="counter">01 / 03</span>
+    </header>
+
+    <section class="page active" data-page="0">
+      <div>
+        <span class="flower-mark">🌷</span>
+        <p class="eyebrow">A note made just for you</p>
+        <h1>For Ayushi,<br><span class="script">always.</span></h1>
+        <p class="lead">A quiet little corner where you don't have to find the right words, put on a brave face, or pretend that everything feels normal.</p>
+        <div class="ornament">take your time</div>
+      </div>
+    </section>
+
+    <section class="page" data-page="1">
+      <div>
+        <p class="eyebrow">Something I hope you remember</p>
+        <h2>It's okay<br><span class="script">to miss him.</span></h2>
+        <div class="body-copy">
+          <p>Ayushi, you don't have to pretend you're okay when you're not.</p>
+          <p>It's okay if you miss your dad in the middle of an ordinary day. It's okay if a memory suddenly makes you smile, or if another one brings tears. You don't have to hide either feeling.</p>
+          <p>You don't have to be strong every minute. You don't have to make other people comfortable by saying you're fine. And you don't have to rush yourself through something this important.</p>
+          <p>Missing him doesn't mean you're doing anything wrong. It means he matters to you. You are allowed to talk about him, remember him, and take things one day at a time.</p>
+        </div>
+        <div class="quote">You don't have to pretend to be okay here. You can just be you, exactly as you are today.</div>
+      </div>
+    </section>
+
+    <section class="page" data-page="2">
+      <div>
+        <p class="eyebrow">A little reminder to carry with you</p>
+        <h2>Love leaves<br><span class="script">beautiful traces.</span></h2>
+        <div class="body-copy">
+          <p>There's no timetable for missing someone, Ayushi. Some days may feel lighter, and some may feel unexpectedly difficult. Neither kind of day says anything about how much you love him.</p>
+          <p>You told me that you got your eyes from your dad. I hope that thought can be a gentle reminder of the connection you share: a little piece of him reflected in you.</p>
+          <p>Be patient with yourself. You deserve kindness on the difficult days, too.</p>
+        </div>
+        <div class="quote">You are allowed to remember him with a smile, miss him with tears, and keep living without feeling guilty for either.</div>
+        <p class="signature">With care, always. 💗</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="dots" aria-label="Page progress">
+        <span class="dot active"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+      <div class="controls">
+        <button class="back" id="back" type="button" disabled>Back</button>
+        <button class="next" id="next" type="button">Continue <span aria-hidden="true">→</span></button>
+      </div>
+    </footer>
+  </section>
+</main>
+<script>
+  const pages = [...document.querySelectorAll('.page')];
+  const dots = [...document.querySelectorAll('.dot')];
+  const counter = document.getElementById('counter');
+  const back = document.getElementById('back');
+  const next = document.getElementById('next');
+  let current = 0;
+  let busy = false;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function showPage(target) {
+    if (busy || target < 0 || target >= pages.length || target === current) return;
+    busy = true;
+    const oldPage = pages[current];
+    const newPage = pages[target];
+    oldPage.classList.remove('active');
+    oldPage.classList.add('leave');
+    newPage.classList.add('active');
+    if (!reduceMotion) newPage.classList.add('enter');
+    current = target;
+    counter.textContent = `0${current + 1} / 03`;
+    dots.forEach((dot, i) => dot.classList.toggle('active', i === current));
+    back.disabled = current === 0;
+    next.innerHTML = current === pages.length - 1 ? 'Back to beginning <span aria-hidden="true">↺</span>' : 'Continue <span aria-hidden="true">→</span>';
+    window.setTimeout(() => {
+      oldPage.classList.remove('leave');
+      newPage.classList.remove('enter');
+      busy = false;
+    }, reduceMotion ? 20 : 800);
+  }
+  next.addEventListener('click', () => {
+    if (current === pages.length - 1) showPage(0);
+    else showPage(current + 1);
+  });
+  back.addEventListener('click', () => showPage(current - 1));
+
+  const petals = document.getElementById('petals');
+  for (let i = 0; i < 17; i++) {
+    const petal = document.createElement('span');
+    petal.className = 'petal';
+    petal.style.left = `${Math.random() * 100}%`;
+    petal.style.animationDuration = `${13 + Math.random() * 15}s`;
+    petal.style.animationDelay = `${-Math.random() * 25}s`;
+    petal.style.opacity = `${.25 + Math.random() * .35}`;
+    petal.style.transform = `rotate(${Math.random() * 180}deg)`;
+    petals.appendChild(petal);
+  }
+</script>
+</body>
+</html>
